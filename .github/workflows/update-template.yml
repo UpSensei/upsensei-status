@@ -16,8 +16,10 @@
 
 name: Update Template CI
 on:
-  schedule:
-    - cron: "0 0 * * *"
+  # Scheduled runs disabled: the template update regenerates the workflows and
+  # re-adds a SECRETS_CONTEXT env that dumps all secrets, which GitHub flags as
+  # malicious and blocks until approved manually. Run by hand if needed and
+  # remove that line again afterwards.
   repository_dispatch:
     types: [update_template]
   workflow_dispatch:
